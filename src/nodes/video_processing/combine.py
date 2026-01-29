@@ -164,7 +164,16 @@ class PainterVideoCombine:
                 os.remove(metadata_path)
 
         return {
-            "ui": {"painter_output": [{"filename": file_name, "subfolder": subfolder, "type": "output"}]},
+            "ui": {
+                "videos": [
+                    {
+                        "filename": file_name,
+                        "subfolder": subfolder,
+                        "type": "output",
+                        "format": format,
+                    }
+                ]
+            },
             "result": (file_name,)
         }
 
