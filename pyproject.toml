@@ -1,0 +1,25 @@
+[project]
+name = "comfyui-AVTools"
+version = "1.0.0"
+description = "ComfyUI 高级视频生成工具集"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0.0",
+    "numpy>=1.24.0",
+    "imageio-ffmpeg>=0.4.8",
+    "soundfile>=0.12.1",
+    "Pillow>=10.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Eikwang/comfyui-AVTools"
+Repository = "https://github.com/Eikwang/comfyui-AVTools"
+Issues = "https://github.com/Eikwang/comfyui-AVTools/issues"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["comfyui_AVTools*"]
+where = ["."]
