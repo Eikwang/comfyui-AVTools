@@ -44,9 +44,10 @@ class PainterVideoCombine:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("filename",)
     OUTPUT_NODE = True
-    CATEGORY = "Painter/Video"
+    CATEGORY = "AVTools/视频处理/合并"
     DISPLAY_NAME = "🎬 Painter 视频合并"
     DESCRIPTION = "视频合并节点，将图像序列合成为视频，支持添加音频"
+    FUNCTION = "combine_video"
 
     def combine_video(self, images, frame_rate, format, filename_prefix="Painter", audio=None, 
                       prompt=None, extra_pnginfo=None, unique_id=None):

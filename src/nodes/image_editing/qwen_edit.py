@@ -33,7 +33,7 @@ class PainterQwenImageEdit:
     RETURN_TYPES = ("CONDITIONING", "CONDITIONING")
     RETURN_NAMES = ("positive", "negative")
     FUNCTION = "encode"
-    CATEGORY = "advanced/conditioning"
+    CATEGORY = "AVTools/图像编辑/Qwen"
     DISPLAY_NAME = "🖼️ Painter Qwen 图像编辑"
     DESCRIPTION = "Qwen 图像编辑，支持最多 8 张参考图"
 
@@ -107,7 +107,7 @@ class PainterQwenImageEditPlus:
     RETURN_TYPES = ("CONDITIONING", "CONDITIONING", "LATENT")
     RETURN_NAMES = ("positive", "negative", "latent")
     FUNCTION = "encode"
-    CATEGORY = "advanced/conditioning"
+    CATEGORY = "AVTools/图像编辑/Qwen"
     DISPLAY_NAME = "🖼️ Painter Qwen 图像编辑增强版"
     DESCRIPTION = "像素级 Qwen 图像编辑，支持遮罩"
 

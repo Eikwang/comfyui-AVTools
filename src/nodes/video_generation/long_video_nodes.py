@@ -32,7 +32,7 @@ class PainterLongVideo:
     RETURN_TYPES = ("CONDITIONING", "CONDITIONING", "LATENT")
     RETURN_NAMES = ("positive", "negative", "latent")
     FUNCTION = "execute"
-    CATEGORY = "video/painter"
+    CATEGORY = "AVTools/视频生成/长视频"
     DISPLAY_NAME = "🎞️ Painter 长视频生成"
 
     def execute(

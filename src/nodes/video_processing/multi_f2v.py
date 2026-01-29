@@ -33,7 +33,7 @@ class PainterMultiF2V:
     RETURN_NAMES = ("positive", "negative", "latent", "segment_count")
     OUTPUT_IS_LIST = (True, True, True, False)
     FUNCTION = "generate_segments"
-    CATEGORY = "Painter/Wan"
+    CATEGORY = "AVTools/视频处理/多功能"
     DISPLAY_NAME = "🎞️ Painter 多功能图生视频"
     DESCRIPTION = "多功能图生视频，支持分段生成多段视频"
 
@@ -181,7 +181,7 @@ class PainterPrompt:
 
     RETURN_TYPES = ("LIST",)
     FUNCTION = "generate"
-    CATEGORY = "Painter/Wan"
+    CATEGORY = "AVTools/视频处理/多功能"
     DISPLAY_NAME = "📝 Painter 提示词列表"
     DESCRIPTION = "提示词列表生成工具"
 

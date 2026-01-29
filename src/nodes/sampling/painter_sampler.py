@@ -65,7 +65,7 @@ class PainterSampler:
     RETURN_TYPES = ("LATENT",)
     RETURN_NAMES = ("latent",)
     FUNCTION = "sample"
-    CATEGORY = "sampling/painter"
+    CATEGORY = "AVTools/采样器/双模型"
     DISPLAY_NAME = "⚡ Painter 双模型采样器"
     DESCRIPTION = "双模型串联采样器，支持高精度生成"
 

@@ -26,7 +26,7 @@ class PainterAI2V(io.ComfyNode):
     def define_schema(cls):
         return io.Schema(
             node_id="PainterAI2V",
-            category="conditioning/video_models",
+            category="AVTools/视频生成/Wan2.2",
             display_name="🎵 Painter 音频驱动视频",
             inputs=[
                 io.DynamicCombo.Input("mode", options=[

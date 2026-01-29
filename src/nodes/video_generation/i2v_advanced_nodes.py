@@ -13,7 +13,7 @@ class PainterI2VAdvanced(io.ComfyNode):
     def define_schema(cls):
         return io.Schema(
             node_id="PainterI2VAdvanced",
-            category="conditioning/video_models",
+            category="AVTools/视频生成/Wan2.2",
             display_name="🎨 Painter 高级图生视频",
             inputs=[
                 io.Conditioning.Input("positive", display_name="正向提示词"),

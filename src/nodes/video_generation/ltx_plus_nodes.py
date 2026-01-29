@@ -32,7 +32,7 @@ class PainterLTX2VPlus:
     RETURN_TYPES = ("LATENT", "LATENT", "LATENT", "INT", "INT")
     RETURN_NAMES = ("latent", "video_latent", "audio_latent", "width", "height")
     FUNCTION = "execute"
-    CATEGORY = "latent/video/ltxv"
+    CATEGORY = "AVTools/视频生成/LTX-Video"
     DISPLAY_NAME = "🎬 Painter LTX 视频增强版"
     DESCRIPTION = "生成 LTX 视频 latent，支持首尾帧控制和缩放"
 

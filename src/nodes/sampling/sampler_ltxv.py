@@ -16,7 +16,7 @@ class PainterSamplerLTXV(io.ComfyNode):
     def define_schema(cls):
         return io.Schema(
             node_id="PainterSamplerLTXV",
-            category="sampling",
+            category="AVTools/采样器/LTXV",
             display_name="⚡ Painter LTXV 采样器",
             inputs=[
                 io.Model.Input("model", display_name="模型"),

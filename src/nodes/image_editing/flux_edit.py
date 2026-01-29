@@ -29,7 +29,7 @@ class PainterFluxImageEdit:
     RETURN_TYPES = ("CONDITIONING", "CONDITIONING", "LATENT")
     RETURN_NAMES = ("positive", "negative", "latent")
     FUNCTION = "encode"
-    CATEGORY = "advanced/conditioning"
+    CATEGORY = "AVTools/图像编辑/Flux"
     DISPLAY_NAME = "🖼️ Painter Flux 图像编辑"
     DESCRIPTION = "Flux 图像编辑，支持最多 3 张参考图。不提供图像时为文生图"
 

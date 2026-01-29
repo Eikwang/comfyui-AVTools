@@ -14,7 +14,7 @@ class PainterFLF2V(io.ComfyNode):
     def define_schema(cls):
         return io.Schema(
             node_id="PainterFLF2V",
-            category="conditioning/video_models",
+            category="AVTools/视频生成/首尾帧",
             display_name="🎞️ Painter 首尾帧视频",
             inputs=[
                 io.Conditioning.Input("positive", display_name="正向提示词"),

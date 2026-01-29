@@ -9,7 +9,7 @@ class VideoInfoSource:
                     }
                 }
 
-    CATEGORY = "VideoInfo"
+    CATEGORY = "AVTools/工具/信息"
     DISPLAY_NAME = "ℹ️ 视频信息 (源)"
 
     RETURN_TYPES = ("FLOAT","INT", "INT", "INT")
@@ -43,7 +43,7 @@ class VideoInfoLoaded:
                     }
                 }
 
-    CATEGORY = "VideoInfo"
+    CATEGORY = "AVTools/工具/信息"
     DISPLAY_NAME = "ℹ️ 视频信息 (加载)"
 
     RETURN_TYPES = ("FLOAT","INT", "INT", "INT")

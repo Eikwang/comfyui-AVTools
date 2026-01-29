@@ -30,7 +30,7 @@ class PainterLTX2V:
     RETURN_TYPES = ("LATENT", "LATENT", "LATENT")
     RETURN_NAMES = ("latent", "video_latent", "audio_latent")
     FUNCTION = "execute"
-    CATEGORY = "latent/video/ltxv"
+    CATEGORY = "AVTools/视频生成/LTX-Video"
     DISPLAY_NAME = "🎬 Painter LTX 视频生成"
     DESCRIPTION = "生成 LTX 视频 latent，支持可选的首尾帧控制"
 
