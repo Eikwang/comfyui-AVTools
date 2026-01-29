@@ -10,6 +10,7 @@ import json
 import datetime
 from PIL import Image, ExifTags
 from PIL.PngImagePlugin import PngInfo
+from comfy_api.latest import ComfyExtension, io, ui
 
 
 try:
@@ -19,38 +20,27 @@ except ImportError:
     ffmpeg_path = "ffmpeg"
 
 
-class PainterVideoCombine:
-    """视频合并节点，将图像序列合成为视频"""
-    
+class PainterVideoCombine(io.ComfyNode):
     @classmethod
-    def INPUT_TYPES(s):
-        return {
-            "required": {
-                "images": ("IMAGE", ),
-                "frame_rate": ("FLOAT", {"default": 24, "min": 1, "max": 240, "step": 0.1, "display": "number"}),
-                "format": (["video/h264-mp4", "video/webm", "image/gif"],),
-                "filename_prefix": ("STRING", {"default": "Painter_Video"}),
-            },
-            "optional": {
-                "audio": ("AUDIO",),
-            },
-            "hidden": {
-                "prompt": "PROMPT",
-                "extra_pnginfo": "EXTRA_PNGINFO",
-                "unique_id": "UNIQUE_ID"
-            }
-        }
+    def define_schema(cls):
+        return io.Schema(
+            node_id="PainterVideoCombine",
+            category="AVTools/视频处理/合并",
+            display_name="🎬 Painter 视频合并",
+            description="视频合并节点，将图像序列合成为视频，支持添加音频",
+            inputs=[
+                io.Image.Input("images"),
+                io.Float.Input("frame_rate", default=24.0, min=1.0, max=240.0, step=0.1),
+                io.Combo.Input("format", options=["video/h264-mp4", "video/webm", "image/gif"], default="video/h264-mp4"),
+                io.String.Input("filename_prefix", default="Painter_Video"),
+                io.Audio.Input("audio", optional=True),
+            ],
+            hidden=[io.Hidden.prompt, io.Hidden.extra_pnginfo, io.Hidden.unique_id],
+            is_output_node=True,
+        )
 
-    RETURN_TYPES = ("STRING",)
-    RETURN_NAMES = ("filename",)
-    OUTPUT_NODE = True
-    CATEGORY = "AVTools/视频处理/合并"
-    DISPLAY_NAME = "🎬 Painter 视频合并"
-    DESCRIPTION = "视频合并节点，将图像序列合成为视频，支持添加音频"
-    FUNCTION = "combine_video"
-
-    def combine_video(self, images, frame_rate, format, filename_prefix="Painter", audio=None, 
-                      prompt=None, extra_pnginfo=None, unique_id=None):
+    @classmethod
+    def execute(cls, images, frame_rate, format, filename_prefix, audio=None) -> io.NodeOutput:
         pbar = ProgressBar(len(images))
         output_dir = folder_paths.get_output_directory()
         full_output_folder, filename, counter, subfolder, _ = folder_paths.get_save_image_path(
@@ -60,13 +50,6 @@ class PainterVideoCombine:
         ext = "mp4" if "mp4" in format else ("webm" if "webm" in format else "gif")
         file_name = f"{filename}_{counter:05}_.{ext}"
         file_path = os.path.join(full_output_folder, file_name)
-
-        video_metadata = {}
-        if prompt is not None:
-            video_metadata["prompt"] = json.dumps(prompt)
-        if extra_pnginfo is not None:
-            for x in extra_pnginfo:
-                video_metadata[x] = extra_pnginfo[x]
 
         images_np = images.cpu().numpy()
         if not np.isfinite(images_np).all():
@@ -104,26 +87,6 @@ class PainterVideoCombine:
         else:
             args += ["-vf", "split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse"]
 
-        metadata_path = None
-        if video_metadata:
-            try:
-                metadata = json.dumps(video_metadata)
-                metadata = metadata.replace("\\", "\\\\")
-                metadata = metadata.replace(";", "\\;")
-                metadata = metadata.replace("#", "\\#")
-                metadata = metadata.replace("=", "\\=")
-                metadata = metadata.replace("\n", "\\\n")
-                metadata = "comment=" + metadata
-                
-                metadata_path = os.path.join(tempfile.gettempdir(), f"painter_metadata_{unique_id}.txt")
-                with open(metadata_path, "w", encoding="utf-8") as f:
-                    f.write(";FFMETADATA1\n")
-                    f.write(metadata)
-                
-                args = args[:1] + ["-i", metadata_path] + args[1:] + ["-metadata", "creation_time=now"]
-            except Exception as e:
-                print(f"警告：元数据处理失败: {e}")
-
         args.append(file_path)
 
         with tempfile.NamedTemporaryFile(mode='wb', suffix='.raw', delete=False) as temp_video:
@@ -159,23 +122,8 @@ class PainterVideoCombine:
             
             if audio_temp_path and os.path.exists(audio_temp_path):
                 os.remove(audio_temp_path)
-                
-            if metadata_path and os.path.exists(metadata_path):
-                os.remove(metadata_path)
 
-        return {
-            "ui": {
-                "videos": [
-                    {
-                        "filename": file_name,
-                        "subfolder": subfolder,
-                        "type": "output",
-                        "format": format,
-                    }
-                ]
-            },
-            "result": (file_name,)
-        }
+        return io.NodeOutput(ui=ui.PreviewVideo([ui.SavedResult(file_name, subfolder, io.FolderType.output)]))
 
 
 NODE_CLASS_MAPPINGS = {
